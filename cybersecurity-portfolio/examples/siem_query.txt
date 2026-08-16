@@ -1,0 +1,13 @@
+# Example SIEM Query (Splunk-style)
+
+-- Purpose: detect anomalous CPU usage combined with suspicious outbound connections and EDR signature
+index=cloud_logs OR index=edr
+("process_name"="coinminer" OR cpu_percent>70)
+| stats latest(cpu_percent) as cpu by host
+| lookup threat_intel ip as dest_ip OUTPUT severity
+| where cpu>60 OR severity="high"
+| table _time, host, cpu, process_name, dest_ip, threat_label
+
+Notes:
+- Replace indexes and field names with your SIEM schema.
+- For Chronicle, use appropriate query format and enrich with asset tags.
