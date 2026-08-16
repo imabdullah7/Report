@@ -1,0 +1,78 @@
+<!-- High-resolution architecture diagram (SVG) - polished layout for presentations -->
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800">
+  <style>
+    .bg { fill:#ffffff }
+    .nbox { rx:12; ry:12; stroke-width:2 }
+    .identify { fill:#5B9BD5; stroke:#376092 }
+    .protect { fill:#9673B9; stroke:#5B2A7F }
+    .detect { fill:#D9534F; stroke:#8B2320 }
+    .respond { fill:#F0AD4E; stroke:#A65A1A }
+    .recover { fill:#5CB85C; stroke:#2E7D2E }
+    .comp { fill:#F8F9FA; stroke:#2D2D2D }
+    .label { font-family: Arial, Helvetica, sans-serif; font-size:18px; fill:#ffffff; font-weight:700 }
+    .tlabel { font-family: Arial, Helvetica, sans-serif; font-size:14px; fill:#222 }
+  </style>
+
+  <rect width="100%" height="100%" class="bg"/>
+
+  <!-- NIST CSF wheel-style top row -->
+  <rect x="80" y="40" width="200" height="80" class="identify nbox"/>
+  <text x="180" y="90" text-anchor="middle" class="label">Identify</text>
+
+  <rect x="320" y="40" width="200" height="80" class="protect nbox"/>
+  <text x="420" y="90" text-anchor="middle" class="label">Protect</text>
+
+  <rect x="560" y="40" width="200" height="80" class="detect nbox"/>
+  <text x="660" y="90" text-anchor="middle" class="label">Detect</text>
+
+  <rect x="800" y="40" width="200" height="80" class="respond nbox"/>
+  <text x="900" y="90" text-anchor="middle" class="label">Respond</text>
+
+  <rect x="1040" y="40" width="200" height="80" class="recover nbox"/>
+  <text x="1140" y="90" text-anchor="middle" class="label">Recover</text>
+
+  <!-- Architecture boxes -->
+  <rect x="120" y="200" width="220" height="80" rx="10" class="comp"/>
+  <text x="230" y="245" text-anchor="middle" class="tlabel">Load Balancer</text>
+
+  <rect x="380" y="200" width="260" height="100" rx="10" class="comp"/>
+  <text x="510" y="235" text-anchor="middle" class="tlabel">Web Tier Instances
+  </text>
+  <text x="510" y="255" text-anchor="middle" class="tlabel">(auto-scaling groups / GKE nodes)</text>
+
+  <rect x="680" y="200" width="260" height="100" rx="10" class="comp"/>
+  <text x="810" y="235" text-anchor="middle" class="tlabel">App Tier & Databases</text>
+
+  <rect x="980" y="200" width="380" height="120" rx="10" class="comp"/>
+  <text x="1170" y="235" text-anchor="middle" class="tlabel">Central Logging & SIEM</text>
+  <text x="1170" y="255" text-anchor="middle" class="tlabel">(Cloud Audit Logs → Chronicle / Splunk)</text>
+
+  <rect x="380" y="360" width="260" height="80" rx="10" class="comp"/>
+  <text x="510" y="400" text-anchor="middle" class="tlabel">EDR / Endpoint Telemetry</text>
+
+  <rect x="760" y="360" width="220" height="80" rx="10" class="comp"/>
+  <text x="870" y="400" text-anchor="middle" class="tlabel">Automated Containment</text>
+  <text x="870" y="420" text-anchor="middle" class="tlabel">(IaC-driven firewall rules, key revocation)</text>
+
+  <rect x="1150" y="360" width="210" height="80" rx="10" class="comp"/>
+  <text x="1255" y="400" text-anchor="middle" class="tlabel">Immutable Backups & DR</text>
+
+  <!-- Arrows -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+
+  <line x1="340" y1="240" x2="380" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="640" y1="240" x2="680" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="940" y1="240" x2="980" y2="240" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="1220" y1="260" x2="1220" y2="360" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="510" y1="300" x2="510" y2="360" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+  <line x1="740" y1="400" x2="760" y2="400" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+
+  <!-- Footer notes -->
+  <text x="80" y="740" class="tlabel">Notes: Colors map to NIST CSF functions; use this diagram in interviews to explain detection → response → recovery flow.</text>
+
+</svg>
