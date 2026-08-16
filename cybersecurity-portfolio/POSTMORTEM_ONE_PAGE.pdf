@@ -1,0 +1,10 @@
+% Blameless Postmortem — One Page
+% imabdullah7
+% 2026-08-16
+
+This PDF placeholder was generated automatically. To produce a proper PDF from the Markdown in this repository, run:
+
+pandoc cybersecurity-portfolio/POSTMORTEM_ONE_PAGE.md -o cybersecurity-portfolio/POSTMORTEM_ONE_PAGE.pdf --pdf-engine=wkhtmltopdf
+
+Notes:
+- This file is a placeholder. The real PDF will be generated when you run pandoc locally or use GitHub Actions to export.

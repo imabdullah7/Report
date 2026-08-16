@@ -1,0 +1,15 @@
+% Executive Summary — Multinational Cybersecurity Standards Alignment
+% imabdullah7
+% 2026-08-16
+
+This PDF placeholder was generated automatically. To produce a proper PDF from the Markdown in this repository, run:
+
+1) Install pandoc and a PDF engine (wkhtmltopdf or LaTeX/pandoc):
+   - macOS (Homebrew): brew install pandoc wkhtmltopdf
+   - Ubuntu: sudo apt-get install pandoc wkhtmltopdf
+
+2) From the repo root run:
+   pandoc cybersecurity-portfolio/EXECUTIVE_SUMMARY.md -o cybersecurity-portfolio/EXECUTIVE_SUMMARY.pdf --pdf-engine=wkhtmltopdf
+
+Notes:
+- This file is a placeholder. The real PDF will be generated when you run pandoc locally or use GitHub Actions to export.
