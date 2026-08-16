@@ -1,0 +1,14 @@
+% Interview Deck — 6 slides
+% imabdullah7
+% 2026-08-16
+
+This PDF placeholder was generated automatically. To produce a proper PDF slide deck run:
+
+pandoc cybersecurity-portfolio/INTERVIEW_DECK.md -t beamer -o cybersecurity-portfolio/INTERVIEW_DECK.pdf
+
+Or convert Markdown to PDF via reveal.js:
+- Install reveal-md: npm install -g reveal-md
+- reveal-md cybersecurity-portfolio/INTERVIEW_DECK.md --static out && wkhtmltopdf out/index.html cybersecurity-portfolio/INTERVIEW_DECK.pdf
+
+Notes:
+- This file is a placeholder. The real PDF will be generated when you run pandoc or reveal-md locally or in CI.

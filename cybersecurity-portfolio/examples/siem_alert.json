@@ -1,0 +1,9 @@
+{
+  "alert_id": "SAMPLE-ALERT-0001",
+  "timestamp": "2026-08-16T09:00:00Z",
+  "host": "vm-web-01",
+  "signal": "EDR_coinminer_signature",
+  "cpu": 98.6,
+  "dest_ips": ["203.0.113.10:3333"],
+  "notes": "redacted sample"
+}
